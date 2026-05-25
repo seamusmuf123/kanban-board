@@ -32,7 +32,7 @@ export default function KanbanBoard() {
   const [tasks, setTasks] = useState<Task[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
-  const [showModal, setShowModal] = useState(false)
+  const [showModal, setShowModel] = useState(false)
   const [editingTask, setEditingTask] = useState<Task | null>(null)
   const [editForm, setEditForm] = useState({
     title: '',
@@ -74,14 +74,14 @@ export default function KanbanBoard() {
       user_id: user?.id,
     })
     if (!error) {
-      setShowModal(false)
+      setShowModel(false)
       setNewTask({ title: '', description: '', priority: 'normal', due_date: '' })
       fetchTasks()
     }
   }
 
   const openEdit = (task: Task) => {
-    setShowModal(false)
+    setShowModel(false)
     setEditingTask(task)
     setEditForm({
       title: task.title,
@@ -173,7 +173,7 @@ export default function KanbanBoard() {
           <button
             onClick={() => {
               setEditingTask(null)
-              setShowModal(true)
+              setShowModel(true)
             }}
             className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
           >
@@ -317,7 +317,7 @@ export default function KanbanBoard() {
             </div>
             <div className="flex gap-2 mt-4 justify-end">
               <button
-                onClick={() => setShowModal(false)}
+                onClick={() => setShowModel(false)}
                 className="px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors"
               >
                 Cancel
