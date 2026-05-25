@@ -117,15 +117,24 @@ export default function KanbanBoard() {
   }
 
   const isOverdue = (due_date: string | null) => {
-    if (!due_date) return false
-    return new Date(due_date) < new Date()
-  }
+  if (!due_date) return false
+  const [year, month, day] = due_date.split('-').map(Number)
+  const due = new Date(year, month - 1, day)
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  return due < today
+}
 
-  const isDueSoon = (due_date: string | null) => {
-    if (!due_date) return false
-    const diff = new Date(due_date).getTime() - new Date().getTime()
-    return diff > 0 && diff < 1000 * 60 * 60 * 48
-  }
+const isDueSoon = (due_date: string | null) => {
+  if (!due_date) return false
+  const [year, month, day] = due_date.split('-').map(Number)
+  const due = new Date(year, month - 1, day)
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const twoDaysFromNow = new Date(today)
+  twoDaysFromNow.setDate(today.getDate() + 2)
+  return due >= today && due <= twoDaysFromNow
+}
 
   const handleDragStart = (task: Task) => {
     setDraggedTask(task)
@@ -266,7 +275,7 @@ export default function KanbanBoard() {
                               : 'bg-gray-700 text-gray-400'
                           }`}>
                             {isOverdue(task.due_date) ? '! ' : ''}
-                            {new Date(task.due_date).toLocaleDateString()}
+                            {new Date(task.due_date + 'T00:00:00').toLocaleDateString()}
                           </span>
                         )}
                       </div>
